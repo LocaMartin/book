@@ -1,0 +1,383 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Updated color tokens for glassmorphism book design */
+  --background: oklch(1 0 0); /* White background for pages */
+  --foreground: oklch(0 0 0); /* Black text for readability */
+  --card: oklch(1 0 0 / 0.2); /* Glassmorphism effect for pages */
+  --card-foreground: oklch(0 0 0); /* Text on glassmorphism cards */
+  --popover: oklch(1 0 0 / 0.3); /* Overlay elements */
+  --popover-foreground: oklch(0 0 0); /* Text on popover elements */
+  --primary: oklch(0.6 0.2 250); /* Blue accent for interactive elements */
+  --primary-foreground: oklch(1 0 0); /* White text on primary buttons */
+  --secondary: oklch(0.98 0 0); /* Light gray for subtle backgrounds */
+  --secondary-foreground: oklch(0.25 0 0); /* Dark gray text */
+  --muted: oklch(0.98 0 0); /* Subtle background elements */
+  --muted-foreground: oklch(0.4 0 0); /* Muted text */
+  --accent: oklch(0.6 0.2 250); /* Same as primary for consistency */
+  --accent-foreground: oklch(1 0 0); /* White text on accent */
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.577 0.245 27.325);
+  --border: oklch(1 0 0 / 0.5); /* Semi-transparent border for glass effect */
+  --input: oklch(1 0 0); /* White input background */
+  --ring: oklch(0.6 0.2 250 / 0.5); /* Blue ring for focus states */
+  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+  --radius: 0.5rem; /* Rounded corners for glassmorphism */
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
+}
+
+.dark {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.145 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.145 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.985 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.396 0.141 25.723);
+  --destructive-foreground: oklch(0.637 0.237 25.331);
+  --border: oklch(0.269 0 0);
+  --input: oklch(0.269 0 0);
+  --ring: oklch(0.439 0 0);
+  --chart-1: oklch(0.488 0.243 264.376);
+  --chart-2: oklch(0.696 0.17 162.48);
+  --chart-3: oklch(0.769 0.188 70.08);
+  --chart-4: oklch(0.627 0.265 303.9);
+  --chart-5: oklch(0.645 0.246 16.439);
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(0.269 0 0);
+  --sidebar-ring: oklch(0.439 0 0);
+}
+
+@theme inline {
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Added glassmorphism and book-specific styles */
+.glassmorphism {
+  background: rgba(255, 255, 252, 0.25);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.book-page {
+  background: rgba(255, 255, 252, 0.9);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+/* Syntax highlighting styles */
+.hljs {
+  background: rgba(248, 250, 252, 0.8) !important;
+  border-radius: 0.375rem;
+  padding: 1rem;
+  margin: 1rem 0;
+}
+
+.hljs-keyword {
+  color: #d73a49;
+}
+.hljs-string {
+  color: #032f62;
+}
+.hljs-comment {
+  color: #6a737d;
+}
+.hljs-function {
+  color: #6f42c1;
+}
+.hljs-number {
+  color: #005cc5;
+}
+
+/* Vertical text styling for portrait name */
+.writing-mode-vertical {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  transform: rotate(180deg);
+  line-height: 1.3;
+  letter-spacing: 0.05em;
+  word-spacing: 0.1em;
+}
+
+/* Dark mode enhancements for glassmorphism */
+.dark .glassmorphism {
+  background: rgba(0, 0, 0, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.dark .book-page {
+  background: rgba(0, 0, 0, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Dark mode syntax highlighting */
+.dark .hljs {
+  background: rgba(30, 30, 30, 0.8) !important;
+  color: #e1e4e8;
+}
+
+.dark .hljs-keyword {
+  color: #ff7b72;
+}
+.dark .hljs-string {
+  color: #a5d6ff;
+}
+.dark .hljs-comment {
+  color: #8b949e;
+}
+.dark .hljs-function {
+  color: #d2a8ff;
+}
+.dark .hljs-number {
+  color: #79c0ff;
+}
+
+/* Added blackish-blue glassmorphism styling for controls */
+.glassmorphism-dark {
+  background: rgba(15, 23, 42, 0.8);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(59, 130, 246, 0.3);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+/* Enhanced decorative border styling */
+.decorative-border {
+  background-image: url("/decorative-border.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* Dark mode enhancements for new glassmorphism */
+.dark .glassmorphism-dark {
+  background: rgba(15, 23, 42, 0.9);
+  border: 1px solid rgba(59, 130, 246, 0.4);
+}
+
+/* Enhanced turn.js page shadow animations */
+.flipbook .page {
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
+  transition: box-shadow 0.3s ease;
+}
+
+.flipbook .page.flipping {
+  box-shadow: 0 0 30px rgba(0, 0, 0, 0.4);
+}
+
+/* Turn.js specific shadow enhancements */
+.flipbook .turn-page {
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
+}
+
+.flipbook .turn-page.turn-page-wrapper {
+  box-shadow: 0 0 30px rgba(0, 0, 0, 0.4);
+}
+
+/* Enhanced cover page shadow animation that flips with the page */
+.flipbook .hard {
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.1), 0 2px 10px rgba(0, 0, 0, 0.3), 0 0 20px rgba(0, 0, 0, 0.1),
+    /* Additional shadow for cover pages */
+    0 5px 30px rgba(0, 0, 0, 0.4);
+  transition: box-shadow 0.3s ease;
+}
+
+/* Cover page shadow during flip animation */
+.flipbook .hard.turn-page-wrapper {
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.2), 0 8px 40px rgba(0, 0, 0, 0.6), 0 0 30px rgba(0, 0, 0, 0.3),
+    /* Enhanced shadow during flip */
+    0 15px 50px rgba(0, 0, 0, 0.7) !important;
+}
+
+/* Specific shadow animation for cover pages during turn */
+.flipbook .hard.flipping {
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.2), 0 10px 45px rgba(0, 0, 0, 0.7), 0 0 35px rgba(0, 0, 0, 0.4),
+    /* Dynamic shadow that follows the flip */
+    0 20px 60px rgba(0, 0, 0, 0.8);
+  animation: cover-flip-shadow 0.6s ease-in-out;
+}
+
+/* Cover-specific flip animation */
+@keyframes cover-flip-shadow {
+  0% {
+    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.1), 0 2px 10px rgba(0, 0, 0, 0.3), 0 0 20px rgba(0, 0, 0, 0.1), 0 5px
+      30px rgba(0, 0, 0, 0.4);
+  }
+  50% {
+    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.3), 0 15px 50px rgba(0, 0, 0, 0.8), 0 0 40px rgba(0, 0, 0, 0.5), 0 25px
+      70px rgba(0, 0, 0, 0.9);
+  }
+  100% {
+    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.1), 0 2px 10px rgba(0, 0, 0, 0.3), 0 0 20px rgba(0, 0, 0, 0.1), 0 5px
+      30px rgba(0, 0, 0, 0.4);
+  }
+}
+
+/* Dynamic shadows for turn.js pages */
+.flipbook .turn-page-wrapper {
+  box-shadow: 0 5px 25px rgba(0, 0, 0, 0.4) !important;
+}
+
+.flipbook .turn-page-wrapper.turn-page-wrapper {
+  box-shadow: 0 8px 35px rgba(0, 0, 0, 0.5) !important;
+}
+
+/* Page flip shadow animation keyframes */
+@keyframes page-flip-shadow {
+  0% {
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+  }
+  50% {
+    box-shadow: 0 8px 35px rgba(0, 0, 0, 0.5);
+  }
+  100% {
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+  }
+}
+
+.flipbook .turn-page {
+  animation: page-flip-shadow 0.6s ease-in-out;
+}
+
+/* Dark mode cover shadow adjustments */
+.dark .flipbook .hard {
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1), 0 2px 10px rgba(0, 0, 0, 0.5), 0 0 20px rgba(0, 0, 0, 0.3),
+    /* Enhanced dark mode cover shadow */
+    0 5px 30px rgba(0, 0, 0, 0.7);
+}
+
+.dark .flipbook .hard.flipping {
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.2), 0 10px 45px rgba(0, 0, 0, 0.8), 0 0 35px rgba(0, 0, 0, 0.5),
+    /* Enhanced dark mode flip shadow */
+    0 20px 60px rgba(0, 0, 0, 0.9);
+}
+
+/* Dark mode shadow adjustments */
+.dark .flipbook .page,
+.dark .flipbook .hard,
+.dark .flipbook .book-page {
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1), 0 2px 10px rgba(0, 0, 0, 0.5), 0 0 20px rgba(0, 0, 0, 0.3);
+}
+
+.dark .flipbook .turn-page-wrapper {
+  box-shadow: 0 5px 25px rgba(0, 0, 0, 0.7) !important;
+}
+
+/* Added corner decoration styles */
+.corner-decoration {
+  position: absolute;
+  width: 60px;
+  height: 60px;
+  background-image: url("/decorative-border.svg");
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  z-index: 5;
+  opacity: 0.6;
+}
+
+.corner-top-left {
+  top: 8px;
+  left: 8px;
+  transform: rotate(0deg);
+}
+
+.corner-top-right {
+  top: 8px;
+  right: 8px;
+  transform: rotate(90deg);
+}
+
+.corner-bottom-left {
+  bottom: 8px;
+  left: 8px;
+  transform: rotate(-90deg);
+}
+
+.corner-bottom-right {
+  bottom: 8px;
+  right: 8px;
+  transform: rotate(180deg);
+}
+
+/* Dark mode corner decorations */
+.dark .corner-decoration {
+  opacity: 0.4;
+  filter: invert(1);
+}
